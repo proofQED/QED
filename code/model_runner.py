@@ -289,10 +289,11 @@ async def run_claude_agent(
 # Codex wrapper
 # ---------------------------------------------------------------------------
 
-DEFAULT_CODEX_MODEL = "gpt-6.2-astra"
-# Highest efforts for general-purpose models in the 2026-12-06 Codex CLI catalog.
+DEFAULT_CODEX_MODEL = "gpt-6.3-astra"
+# QED selects up to ultra for known Codex models (2026-12-15 CLI catalog).
 CODEX_MODEL_MAX_EFFORT = {
-    DEFAULT_CODEX_MODEL: "ultra", "gpt-6.2-sol": "ultra",
+    DEFAULT_CODEX_MODEL: "ultra",
+    "gpt-6.2-astra": "ultra", "gpt-6.2-sol": "ultra",
     "gpt-6.1-terra": "ultra", "gpt-6.1-sol": "ultra",
     "gpt-6-astra": "ultra", "gpt-6-sol": "ultra", "gpt-6-luna": "max",
     "gpt-5.6-sol": "ultra", "gpt-5.6-terra": "ultra", "gpt-5.6-luna": "max",

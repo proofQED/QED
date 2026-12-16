@@ -8,7 +8,7 @@
 # =============================================================================
 # MODEL PROVIDERS
 # =============================================================================
-# Capability-focused defaults verified 2026-12-06 for mathematical proof search.
+# Capability-focused defaults verified 2026-12-15 for mathematical proof search.
 
 # --- Claude (Anthropic) ---
 # Fable 5.2 requires Claude Code 2.1.321 or later.
@@ -48,10 +48,10 @@ claude:
     key: ""
 
 # --- Codex (OpenAI) ---
-# https://developers.openai.com/api/docs/models/gpt-6.2-astra
+# https://developers.openai.com/api/docs/models/gpt-6.3-astra
 codex:
   cli_path: "codex"
-  model: "gpt-6.2-astra"
+  model: "gpt-6.3-astra"
   reasoning_effort: "ultra"  # Codex can delegate work to subagents
 
 # --- Gemini (Google) ---
@@ -118,7 +118,7 @@ decomposition:
   # Per-agent model selection. Each entry is a dict like:
   #   decomposer:
   #     provider: "codex"
-  #     model: "gpt-6.2-astra"        # optional — overrides global codex.model
+  #     model: "gpt-6.3-astra"       # optional — overrides global codex.model
   #     reasoning_effort: "ultra"    # optional — overrides global codex.reasoning_effort
   # Unset knobs fall back to the global codex:/gemini:/claude: section.
   models:

@@ -196,11 +196,11 @@ The literature survey, decomposer, and prover share the mathematical guidance in
 
 You need at least one model CLI installed. Install only the ones you plan to use — every agent role in `config.yaml` can be set to `"claude"`, `"codex"`, or `"gemini"`.
 
-The configuration prioritizes capability for mathematical proof search. Model selections were checked against official documentation on **December 6, 2026**:
+The configuration prioritizes capability for mathematical proof search. Model selections were checked against official documentation on **December 15, 2026**:
 
 | Provider | Selected model | Reasoning |
 |----------|----------------|-----------|
-| Codex | [GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra) (`gpt-6.2-astra`), OpenAI's most capable model | `ultra` in Codex CLI |
+| Codex | [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) (`gpt-6.3-astra`), OpenAI's flagship for complex reasoning | `ultra` in Codex CLI |
 | Claude | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview) (`claude-fable-5-2`), Anthropic's choice for demanding reasoning | Adaptive thinking at `max` effort |
 | Gemini | [Gemini 4 Carbon](https://aistudio.google.com/docs/latest-model) (`gemini-4-carbon`), selected for complex reasoning | `HIGH` |
 
@@ -409,7 +409,7 @@ Keep the model configuration below. QED reuses Codex's saved credentials; it doe
 
 ```yaml
 codex:
-  model: "gpt-6.2-astra"
+  model: "gpt-6.3-astra"
   reasoning_effort: "ultra"
 ```
 
@@ -462,7 +462,7 @@ QED sets `CLAUDE_CODE_USE_BEDROCK=1` and `AWS_PROFILE`. Use the Bedrock-specific
 
 **Codex / ChatGPT subscription**
 
-**QED can use GPT-6.2 Astra through your ChatGPT/Codex subscription without an OpenAI API key**, provided your account and workspace have model access. Sign in through Codex:
+**QED can use GPT-6.3 Astra through your ChatGPT/Codex subscription without an OpenAI API key**, provided your account and workspace have model access. Sign in through Codex:
 
 ```bash
 codex login         # Sign in with ChatGPT in the browser
@@ -473,7 +473,7 @@ If switching from a saved API-key login, run `codex logout` before signing in ag
 
 ```yaml
 codex:
-  model: "gpt-6.2-astra"
+  model: "gpt-6.3-astra"
   reasoning_effort: "ultra"
 ```
 
