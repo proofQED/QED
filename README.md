@@ -196,15 +196,15 @@ The literature survey, decomposer, and prover share the mathematical guidance in
 
 You need at least one model CLI installed. Install only the ones you plan to use — every agent role in `config.yaml` can be set to `"claude"`, `"codex"`, or `"gemini"`.
 
-The configuration prioritizes capability for mathematical proof search. Model selections were checked against official documentation on **December 15, 2026**:
+The configuration prioritizes capability for mathematical proof search. Model selections were checked against official documentation on **December 23, 2026**:
 
 | Provider | Selected model | Reasoning |
 |----------|----------------|-----------|
 | Codex | [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) (`gpt-6.3-astra`), OpenAI's flagship for complex reasoning | `ultra` in Codex CLI |
-| Claude | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview) (`claude-fable-5-2`), Anthropic's choice for demanding reasoning | Adaptive thinking at `max` effort |
-| Gemini | [Gemini 4 Carbon](https://aistudio.google.com/docs/latest-model) (`gemini-4-carbon`), selected for complex reasoning | `HIGH` |
+| Claude | [Claude Opus 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) (`claude-opus-5-6`) | `max` in Claude Code |
+| Gemini | [Gemini Carbon](https://aistudio.google.com/docs/latest-model) (`gemini-4-carbon`), selected for scientific reasoning | `HIGH` |
 
-All shipped agent roles use Codex and inherit its global model and reasoning setting. Change an agent's `provider` to use Claude or Gemini. These are provider-specific choices for this workflow, not a measured ranking on QED's problems. Fable 5.2 requires [Claude Code 2.1.321 or later](https://code.claude.com/docs/en/model-config).
+All shipped agent roles use Codex and inherit its global model and reasoning setting. Change an agent's `provider` to use Claude or Gemini. These are provider-specific choices for this workflow, not a measured ranking on QED's problems. Opus 5.6 requires [Claude Code 2.1.354 or later](https://code.claude.com/docs/en/model-config).
 
 ### Installation
 
@@ -307,6 +307,8 @@ python code/smoke_test.py --config config.yaml
 
 The live check requires authenticated model CLIs and consumes model usage. It runs automatically before `run.sh` starts the proof pipeline. Roles with the same settings share one request. Each check reports the model and reasoning setting and expects `SMOKE_TEST_OK`.
 
+To check Claude, set `decomposition.models.single_prover.provider` to `"claude"` before running the command. With the default API or subscription settings, the report shows `model=claude-opus-5-6, effort=max`. Bedrock uses `global.anthropic.claude-opus-5-6`.
+
 ## Standalone Proof Verifier
 
 A standalone tool for checking mathematical proofs or problem statements. Two modes:
@@ -359,7 +361,7 @@ bash run_verifier.sh problem.txt --problem-only
 bash run_verifier.sh problem.txt proof.txt --provider gemini
 
 # Override model
-bash run_verifier.sh problem.txt proof.txt --provider claude --model claude-fable-5-1
+bash run_verifier.sh problem.txt proof.txt --provider claude --model claude-opus-5-6
 ```
 
 ## Prover Pipeline
@@ -422,8 +424,9 @@ Create a key in the [Claude Console](https://platform.claude.com/) and set:
 ```yaml
 claude:
   provider: "api_key"
+  reasoning_effort: "max"
   api_key:
-    model: "claude-fable-5-2"
+    model: "claude-opus-5-6"
     key: "your-anthropic-api-key"
 ```
 
@@ -451,12 +454,13 @@ For AWS-billed access, configure credentials, model access, and a supported regi
 ```yaml
 claude:
   provider: "bedrock"
+  reasoning_effort: "max"
   bedrock:
-    model: "global.anthropic.claude-fable-5-2"
+    model: "global.anthropic.claude-opus-5-6"
     aws_profile: "default"
 ```
 
-QED sets `CLAUDE_CODE_USE_BEDROCK=1` and `AWS_PROFILE`. Use the Bedrock-specific model ID above for any Claude per-agent overrides too. Fable 5.2 requires the [AWS data-retention opt-in](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-fable-5-2.html) (`aws_review`).
+QED sets `CLAUDE_CODE_USE_BEDROCK=1` and `AWS_PROFILE`. Use the Bedrock-specific model ID above for any Claude per-agent overrides too. For Opus 5.6, select `aws_review` unless AWS has approved [zero data retention for this model](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-6.html).
 
 ### Track 2: Subscription access
 
@@ -493,11 +497,12 @@ Use `/login` to select the subscription account and `/status` to confirm the act
 ```yaml
 claude:
   provider: "subscription"
+  reasoning_effort: "max"
   subscription:
-    model: "claude-fable-5-2"
+    model: "claude-opus-5-6"
 ```
 
-No Anthropic API key is needed for this route. Fable access depends on your plan and may use paid usage credits; QED's non-interactive calls can consume those credits without an interactive consent prompt. See [Claude authentication](https://code.claude.com/docs/en/authentication) and [Fable usage credits](https://code.claude.com/docs/en/model-config#fable-and-usage-credits).
+Your plan must include Opus 5.6. You do not need an Anthropic API key for [subscription access](https://code.claude.com/docs/en/authentication).
 
 **Gemini / Google account or subscription**
 
@@ -523,7 +528,7 @@ Antigravity headless calls can reuse a cached Google login. Carbon requires an e
 
 The selected models are listed under [Prerequisites](#prerequisites). Authentication changes how requests are authorized and billed; each agent still inherits its model settings from `config.yaml` unless overridden.
 
-For Claude Fable 5.2, use Claude Code **2.1.321 or later**. Update an existing native installation:
+Claude Opus 5.6 requires [Claude Code 2.1.354 or later](https://code.claude.com/docs/en/model-config). Update an existing native installation:
 
 ```bash
 claude update
@@ -549,8 +554,7 @@ decomposition:
       reasoning_effort: "max"       # overrides global codex.reasoning_effort
 
     single_prover:
-      provider: "claude"
-      model: "claude-fable-5-1"     # use global.anthropic.claude-fable-5-1 for Bedrock
+      provider: "claude"            # inherits Opus 5.6 at max for the selected Claude provider
 
     detailed_verifier:
       provider: "gemini"

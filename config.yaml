@@ -8,33 +8,32 @@
 # =============================================================================
 # MODEL PROVIDERS
 # =============================================================================
-# Capability-focused defaults verified 2026-12-15 for mathematical proof search.
+# Capability-focused defaults verified 2026-12-23 for mathematical proof search.
 
 # --- Claude (Anthropic) ---
-# Fable 5.2 requires Claude Code 2.1.321 or later.
-# Anthropic's most capable generally available model for demanding reasoning:
-# https://platform.claude.com/docs/en/models/fable-5-2/overview
+# Opus 5.6 requires Claude Code 2.1.354 or later.
+# https://platform.claude.com/docs/en/models/overview
 claude:
   cli_path: "claude"
   permission_mode: "bypassPermissions"
-  reasoning_effort: "max"  # highest effort for Fable 5.2
+  reasoning_effort: "max"  # applies to all three Claude providers
 
   # Choose ONE provider: "subscription", "bedrock", or "api_key"
   provider: "api_key"
 
   # --- Option 1: Claude subscription (Pro/Max) ---
-  # No API key needed; requires Fable access on your plan.
+  # Your plan must include Opus 5.6. No API key is required.
   subscription:
-    model: "claude-fable-5-2"
+    model: "claude-opus-5-6"
 
   # --- Option 2: AWS Bedrock ---
   bedrock:
-    model: "global.anthropic.claude-fable-5-2"  # requires Bedrock aws_review opt-in
+    model: "global.anthropic.claude-opus-5-6"  # aws_review unless approved for zero data retention
     aws_profile: "default"
 
   # --- Option 3: Anthropic API key ---
   api_key:
-    model: "claude-fable-5-2"
+    model: "claude-opus-5-6"
     # Claude uses this key when claude.provider is "api_key".
     # If all roles use Codex, you can leave this field empty.
     # To keep the key outside this file, leave key: "" below.
@@ -55,7 +54,7 @@ codex:
   reasoning_effort: "ultra"  # Codex can delegate work to subagents
 
 # --- Gemini (Google) ---
-# Antigravity CLI runs Carbon at high effort for scientific reasoning.
+# Gemini Carbon supports LOW, MEDIUM, and HIGH in the Antigravity CLI.
 # https://aistudio.google.com/docs/latest-model
 gemini:
   cli_path: "agy"

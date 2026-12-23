@@ -345,8 +345,8 @@ async def run_smoke_test(config: dict, config_path: str | None = None) -> bool:
             if provider == "claude":
                 opts = make_claude_options(section)
                 model = opts["model"]
-                env = claude_environment(opts)
-                setting = f"effort={env.get('CLAUDE_CODE_EFFORT_LEVEL') or 'CLI default'}"
+                effort = opts["reasoning_effort"] or os.getenv("CLAUDE_CODE_EFFORT_LEVEL")
+                setting = f"effort={effort or 'CLI default'}"
             elif provider == "codex":
                 model = section.get("model", DEFAULT_CODEX_MODEL)
                 setting = f"effort={codex_reasoning_effort(section)}"
@@ -360,6 +360,8 @@ async def run_smoke_test(config: dict, config_path: str | None = None) -> bool:
                 else:
                     setting = f"thinking_level={level or 'CLI default'}"
             label = f"{label}, model={model}, {setting}"
+            if provider == "claude":
+                env = claude_environment(opts)
             if shutil.which(cli) is None:
                 raise ValueError(f"Cannot find executable {cli!r}.")
             with tempfile.TemporaryDirectory(prefix=f"qed-{provider}-smoke-") as work_dir:

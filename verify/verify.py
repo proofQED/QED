@@ -12,7 +12,7 @@ Usage:
     python verify/verify.py problem.txt --problem-only         # problem-only mode
     python verify/verify.py problem.txt proof.txt -o report.md
     python verify/verify.py problem.txt proof.txt --provider gemini
-    python verify/verify.py problem.txt proof.txt --provider claude --model claude-fable-5-2
+    python verify/verify.py problem.txt proof.txt --provider claude --model claude-opus-5-6
     python verify/verify.py problem.txt proof.txt --config /path/to/config.yaml
 """
 from __future__ import annotations

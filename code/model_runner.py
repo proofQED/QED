@@ -76,7 +76,7 @@ class ModelRunnerError(Exception):
 # Claude wrapper
 # ---------------------------------------------------------------------------
 
-CLAUDE_MODEL = "claude-fable-5-2"
+CLAUDE_MODEL = "claude-opus-5-6"
 
 
 def make_claude_options(claude_cfg: dict, working_dir: str | None = None) -> dict:
